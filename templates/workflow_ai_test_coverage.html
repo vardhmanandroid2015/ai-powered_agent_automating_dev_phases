@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Test Generation Workflow</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #f5f7f9;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+    }
+    h1 {
+      color: #2d3748;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .workflow {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .step {
+      padding: 15px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      border: 2px solid #e2e8f0;
+      background-color: #f8fafc;
+      position: relative;
+    }
+    .step:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .step-active {
+      border-color: #3182ce;
+      background-color: #ebf8ff;
+    }
+    .step-success {
+      border-color: #38a169;
+      background-color: #f0fff4;
+    }
+    .step-error {
+      border-color: #e53e3e;
+      background-color: #fff5f5;
+    }
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .step-title {
+      font-weight: bold;
+      font-size: 1.1em;
+      color: #2d3748;
+    }
+    .step-number {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      background-color: #4299e1;
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 24px;
+      font-size: 0.8em;
+      margin-right: 10px;
+    }
+    .step-content {
+      display: flex;
+      margin-top: 10px;
+    }
+    .step-text {
+      flex: 2;
+    }
+    .step-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 80px;
+    }
+    .step-image svg {
+      max-width: 100px;
+      max-height: 80px;
+    }
+    .code-block {
+      background-color: #2d3748;
+      color: #e2e8f0;
+      border-radius: 5px;
+      padding: 10px;
+      font-family: monospace;
+      white-space: pre-wrap;
+      font-size: 0.9em;
+      margin-top: 10px;
+    }
+    .covered {
+      color: #68d391;
+    }
+    .uncovered {
+      color: #fc8181;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+      gap: 10px;
+    }
+    .btn {
+      padding: 8px 16px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      background-color: #4299e1;
+      color: white;
+      transition: all 0.2s ease;
+    }
+    .btn:hover {
+      background-color: #3182ce;
+    }
+    .btn-green {
+      background-color: #38a169;
+    }
+    .btn-green:hover {
+      background-color: #2f855a;
+    }
+    .loader {
+      border: 2px solid #f3f3f3;
+      border-top: 2px solid #3182ce;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 1.5s linear infinite;
+      display: inline-block;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .timeline {
+      position: absolute;
+      left: 12px;
+      top: 50px;
+      bottom: -15px;
+      width: 2px;
+      background-color: #cbd5e0;
+      z-index: 0;
+    }
+    .details {
+      margin-left: 10px;
+      margin-top: 5px;
+      font-size: 0.9em;
+      color: #4a5568;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>AI-Powered Test Coverage Enhancement System</h1>
+    <div class="workflow">
+      <!-- Step 1: Repository Clone -->
+      <div class="step" id="step1">
+        <div class="step-header">
+          <div>
+            <span class="step-number">1</span>
+            <span class="step-title">Repository Clone</span>
+          </div>
+          <span id="status1">⏳ Waiting</span>
+        </div>
+        <div class="step-content">
+          <div class="step-text">
+            <p>First, the agent clones the repository to analyze the codebase. This is handled by the <code>RepositoryManager.clone_repo()</code> method.</p>
+            <div class="details">
+              <p><code>repo_url = "https://gitlab.com/user/project.git"</code></p>
+            </div>
+          </div>
+          <div class="step-image">
+            <svg viewBox="0 0 24 24" width="60" height="60">
+              <path fill="#4299e1" d="M2.6,10.59L8.38,4.8L10.07,6.5C9.83,7.35 10.22,8.28 11,8.73V14.27C10.4,14.61 10,15.26 10,16A2,2 0 0,0 12,18A2,2 0 0,0 14,16C14,15.26 13.6,14.61 13,14.27V9.41L15.07,11.5C15,11.65 15,11.82 15,12A2,2 0 0,0 17,14A2,2 0 0,0 19,12A2,2 0 0,0 17,10C16.82,10 16.65,10 16.5,10.07L13.93,7.5C14.19,6.57 13.71,5.55 12.78,5.16C12.35,5 11.9,4.96 11.5,5.07L9.8,3.38L10.59,2.6C11.37,1.81 12.63,1.81 13.41,2.6L21.4,10.59C22.19,11.37 22.19,12.63 21.4,13.41L13.41,21.4C12.63,22.19 11.37,22.19 10.59,21.4L2.6,13.41C1.81,12.63 1.81,11.37 2.6,10.59Z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Run Coverage Analysis -->
+      <div class="step" id="step2">
+        <div class="step-header">
+          <div>
+            <span class="step-number">2</span>
+            <span class="step-title">Coverage Analysis</span>
+          </div>
+          <span id="status2">⏳ Waiting</span>
+        </div>
+        <div class="step-content">
+          <div class="step-text">
+            <p>The agent runs pytest with coverage to identify uncovered code lines. This is handled by <code>CoverageManager.run_coverage()</code>.</p>
+            <div class="code-block hidden" id="code-coverage">
+def add(a, b):
+    <span class="covered">return a + b</span>
+
+def subtract(a, b):
+    <span class="covered">return a - b</span>
+
+def multiply(a, b):
+    <span class="covered">return a * b</span>
+
+def divide(a, b):
+    <span class="uncovered">if b == 0:</span>
+        <span class="uncovered">raise ValueError("Cannot divide by zero")</span>
+    <span class="uncovered">return a / b</span>
+
+def calculate_average(numbers):
+    <span class="uncovered">if not numbers:</span>
+        <span class="uncovered">return 0</span>
+    <span class="uncovered">return sum(numbers) / len(numbers)</span>
+</div>
+          </div>
+          <div class="step-image">
+            <svg viewBox="0 0 24 24" width="60" height="60">
+              <path fill="#4299e1" d="M21,5C19.89,4.65 18.67,4.5 17.5,4.5C15.55,4.5 13.45,4.9 12,6C10.55,4.9 8.45,4.5 6.5,4.5C4.55,4.5 2.45,4.9 1,6V20.65C1,20.9 1.25,21.15 1.5,21.15C1.6,21.15 1.65,21.1 1.75,21.1C3.1,20.45 5.05,20 6.5,20C8.45,20 10.55,20.4 12,21.5C13.35,20.65 15.8,20 17.5,20C19.15,20 20.85,20.3 22.25,21.05C22.35,21.1 22.4,21.1 22.5,21.1C22.75,21.1 23,20.85 23,20.6V6C22.4,5.55 21.75,5.25 21,5M21,18.5C19.9,18.15 18.7,18 17.5,18C15.8,18 13.35,18.65 12,19.5V8C13.35,7.15 15.8,6.5 17.5,6.5C18.7,6.5 19.9,6.65 21,7V18.5Z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Extract Uncovered Code -->
+      <div class="step" id="step3">
+        <div class="step-header">
+          <div>
+            <span class="step-number">3</span>
+            <span class="step-title">Extract Uncovered Code</span>
+          </div>
+          <span id="status3">⏳ Waiting</span>
+        </div>
+        <div class="step-content">
+          <div class="step-text">
+            <p>Uncovered lines are highlighted and extracted for test generation. This is handled by <code>CodeAnalyzer.extract_missing_code()</code>.</p>
+            <div class="code-block hidden" id="code-uncovered">
+# Uncovered code extracted:
+Line 13: if b == 0:
+Line 14:     raise ValueError("Cannot divide by zero")
+Line 15: return a / b
+Line 18: if not numbers:
+Line 19:     return 0
+Line 20: return sum(numbers) / len(numbers)
+</div>
+          </div>
+          <div class="step-image">
+            <svg viewBox="0 0 24 24" width="60" height="60">
+              <path fill="#fc8181" d="M14,12H10V10H14M14,16H10V14H14M20,8H17.19C16.74,7.22 16.12,6.55 15.37,6.04L17,4.41L15.59,3L13.42,5.17C12.96,5.06 12.5,5 12,5C11.5,5 11.04,5.06 10.59,5.17L8.41,3L7,4.41L8.62,6.04C7.88,6.55 7.26,7.22 6.81,8H4V10H6.09C6.04,10.33 6,10.66 6,11V12H4V14H6V15C6,15.34 6.04,15.67 6.09,16H4V18H6.81C7.85,19.79 9.78,21 12,21C14.22,21 16.15,19.79 17.19,18H20V16H17.91C17.96,15.67 18,15.34 18,15V14H20V12H18V11C18,10.66 17.96,10.33 17.91,10H20V8Z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Generate Test Cases -->
+      <div class="step" id="step4">
+        <div class="step-header">
+          <div>
+            <span class="step-number">4</span>
+            <span class="step-title">Generate Test Cases</span>
+          </div>
+          <span id="status4">⏳ Waiting</span>
+        </div>
+        <div class="step-content">
+          <div class="step-text">
+            <p>The AI model (Ollama) generates test cases for the uncovered code. This is handled by <code>AIModelManager.generate_test_case()</code>.</p>
+            <div class="code-block hidden" id="code-generated-test">
+import pytest
+from airthmatic_maths_system.calculator import divide, calculate_average
+
+def test_divide_normal_case():
+    assert divide(10, 2) == 5
+    assert divide(15, 3) == 5
+    assert divide(-10, 2) == -5
+
+def test_divide_by_zero():
+    with pytest.raises(ValueError, match="Cannot divide by zero"):
+        divide(10, 0)
+
+def test_calculate_average_normal_case():
+    assert calculate_average([1, 2, 3, 4, 5]) == 3
+    assert calculate_average([10, 20]) == 15
+
+def test_calculate_average_empty_list():
+    assert calculate_average([]) == 0
+</div>
+          </div>
+          <div class="step-image">
+            <svg viewBox="0 0 24 24" width="60" height="60">
+              <path fill="#4299e1" d="M12,3C10.74,3 9.58,3.84 9.17,5H5C3.89,5 3,5.89 3,7V19C3,20.11 3.89,21 5,21H19C20.11,21 21,20.11 21,19V7C21,5.89 20.11,5 19,5H14.83C14.42,3.84 13.26,3 12,3M12,5A1,1 0 0,1 13,6A1,1 0 0,1 12,7A1,1 0 0,1 11,6A1,1 0 0,1 12,5M17,11V13H16.5V17H15V13H14.5V11H17M7,13V11H8.5L8.5,7H10V11V17H8.5V13H7Z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5: Validate Tests -->
+      <div class="step" id="step5">
+        <div class="step-header">
+          <div>
+            <span class="step-number">5</span>
+            <span class="step-title">Validate Test Cases</span>
+          </div>
+          <span id="status5">⏳ Waiting</span>
+        </div>
+        <div class="step-content">
+          <div class="step-text">
+            <p>The generated tests are validated to ensure they compile and run correctly. This is handled by <code>TestValidator.validate_tests()</code>.</p>
+            <div class="code-block hidden" id="code-validation">
+Running test validation...
+✓ Test syntax is valid
+✓ All imports resolved
+✓ Test cases execute without errors
+✓ All assertions pass
+
+4/4 test cases validated successfully
+</div>
+          </div>
+          <div class="step-image">
+            <svg viewBox="0 0 24 24" width="60" height="60">
+              <path fill="#68d391" d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M11,16.5L6.5,12L7.91,10.59L11,13.67L16.59,8.09L18,9.5L11,16.5Z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 6: Integration -->
+      <div class="step" id="step6">
+        <div class="step-header">
+          <div>
+            <span class="step-number">6</span>
+            <span class="step-title">Integrate Tests</span>
+          </div>
+          <span id="status6">⏳ Waiting</span>
+        </div>
+        <div class="step-content">
+          <div class="step-text">
+            <p>The validated tests are integrated into the existing test suite. This is handled by <code>TestIntegrator.add_tests_to_suite()</code>.</p>
+            <div class="details">
+              <p>Tests will be added to: <code>/tests/test_calculator.py</code></p>
+            </div>
+          </div>
+          <div class="step-image">
+            <svg viewBox="0 0 24 24" width="60" height="60">
+              <path fill="#4299e1" d="M2,2V4H7V8H2V10H7C8.1,10 9,9.1 9,8V4C9,2.9 8.1,2 7,2H2M7,12V14H2V16H7V20H2V22H7C8.1,22 9,21.1 9,20V16C9,14.9 8.1,14 7,14V12H7M22,2H17C15.9,2 15,2.9 15,4V8C15,9.1 15.9,10 17,10H22V8H17V4H22V2M15,20V16C15,14.9 15.9,14 17,14H22V12H17C15.9,12 15,12.9 15,14V15H13V13H11V14C11,12.9 10.1,12 9,12H4V14H9V18H4V20H9C10.1,20 11,19.1 11,18V17H13V19H15Z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 7: Re-run Coverage -->
+      <div class="step" id="step7">
+        <div class="step-header">
+          <div>
+            <span class="step-number">7</span>
+            <span class="step-title">Re-run Coverage Analysis</span>
+          </div>
+          <span id="status7">⏳ Waiting</span>
+        </div>
+        <div class="step-content">
+          <div class="step-text">
+            <p>After integration, coverage analysis is run again to verify improvement. This is handled by <code>CoverageManager.run_coverage()</code>.</p>
+            <div class="code-block hidden" id="code-coverage-after">
+Previous coverage: 43.8%
+New coverage: 100.0%
+Improvement: +56.2%
+
+All lines are now covered! 🎉
+</div>
+          </div>
+          <div class="step-image">
+            <svg viewBox="0 0 24 24" width="60" height="60">
+              <path fill="#68d391" d="M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3M19,5V19H5V5H19Z M10,17L6,13L7.41,11.59L10,14.17L16.59,7.58L18,9" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 8: Generate Report -->
+      <div class="step" id="step8">
+        <div class="step-header">
+          <div>
+            <span class="step-number">8</span>
+            <span class="step-title">Generate Coverage Report</span>
+          </div>
+          <span id="status8">⏳ Waiting</span>
+        </div>
+        <div class="step-content">
+          <div class="step-text">
+            <p>A comprehensive report is generated with coverage statistics and improvements. This is handled by <code>ReportGenerator.create_report()</code>.</p>
+            <div class="details">
+              <p>Report will be saved to: <code>/reports/coverage_report_YYYY-MM-DD.html</code></p>
+            </div>
+          </div>
+          <div class="step-image">
+            <svg viewBox="0 0 24 24" width="60" height="60">
+              <path fill="#4299e1" d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M10,13H8V11H10V13M10,17H8V15H10V17M10,9H8V7H10V9Z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="run-btn" class="btn">Start Process</button>
+      <button id="reset-btn" class="btn">Reset</button>
+      <a href="#" id="view-report-btn" class="btn btn-green hidden">View Full Report</a>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const runBtn = document.getElementById('run-btn');
+      const resetBtn = document.getElementById('reset-btn');
+      const viewReportBtn = document.getElementById('view-report-btn');
+
+      // Initialize all steps
+      const steps = [];
+      for (let i = 1; i <= 8; i++) {
+        steps.push({
+          element: document.getElementById('step' + i),
+          status: document.getElementById('status' + i)
+        });
+      }
+
+      // Define code blocks that should be revealed
+      const codeBlocks = [
+        { step: 2, id: 'code-coverage' },
+        { step: 3, id: 'code-uncovered' },
+        { step: 4, id: 'code-generated-test' },
+        { step: 5, id: 'code-validation' },
+        { step: 7, id: 'code-coverage-after' }
+      ];
+
+      // Simulate workflow execution
+      runBtn.addEventListener('click', function() {
+        runBtn.disabled = true;
+        runBtn.textContent = 'Processing';
+        runBtn.innerHTML += '<span class="loader"></span>';
+
+        // Reset all steps
+        steps.forEach(step => {
+          step.element.className = 'step';
+          step.status.textContent = '⏳ Waiting';
+        });
+
+        // Hide all code blocks
+        codeBlocks.forEach(block => {
+          document.getElementById(block.id).classList.add('hidden');
+        });
+
+        viewReportBtn.classList.add('hidden');
+
+        // Simulate step-by-step execution
+        executeWorkflow();
+      });
+
+      // Reset workflow
+      resetBtn.addEventListener('click', function() {
+        runBtn.disabled = false;
+        runBtn.textContent = 'Start Process';
+
+        steps.forEach(step => {
+          step.element.className = 'step';
+          step.status.textContent = '⏳ Waiting';
+        });
+
+        // Hide all code blocks
+        codeBlocks.forEach(block => {
+          document.getElementById(block.id).classList.add('hidden');
+        });
+
+        viewReportBtn.classList.add('hidden');
+      });
+
+      function executeWorkflow() {
+        const stepDelays = [1000, 2000, 1500, 3000, 1500, 1000, 2000, 1500];
+        let currentStep = 0;
+
+        function processNextStep() {
+          if (currentStep >= steps.length) {
+            runBtn.disabled = false;
+            runBtn.innerHTML = 'Process Complete';
+            viewReportBtn.classList.remove('hidden');
+            return;
+          }
+
+          // Mark current step as active
+          steps[currentStep].element.className = 'step step-active';
+          steps[currentStep].status.textContent = '⚙️ Processing...';
+
+          // Add timeline connector
+          if (currentStep > 0) {
+            const timeline = document.createElement('div');
+            timeline.className = 'timeline';
+            steps[currentStep - 1].element.appendChild(timeline);
+          }
+
+          // Process the step
+          setTimeout(function() {
+            // Mark step as complete
+            steps[currentStep].element.className = 'step step-success';
+            steps[currentStep].status.textContent = '✅ Complete';
+
+            // Reveal code block if associated with this step
+            const codeBlock = codeBlocks.find(block => block.step === currentStep + 1);
+            if (codeBlock) {
+              document.getElementById(codeBlock.id).classList.remove('hidden');
+            }
+
+            // Process next step
+            currentStep++;
+            processNextStep();
+          }, stepDelays[currentStep]);
+        }
+
+        // Start the workflow
+        processNextStep();
+      }
+    });
+  </script>
+</body>
+</html>

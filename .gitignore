@@ -1,0 +1,29 @@
+# PyCharm project files
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Virtual environment directories
+venv/
+.venv/
+env/
+*.env/
+
+# Python-specific files
+__pycache__/
+*/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+*/.pytest_cache/
+
+# Other common ignores
+.DS_Store
+*.log
+*.sqlite3
+*.db
+.coverage
+htmlcov/
+cloned_repo/

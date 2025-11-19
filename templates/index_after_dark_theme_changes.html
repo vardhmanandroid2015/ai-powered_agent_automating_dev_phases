@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --dark-bg: #121212;
+            --dark-card: #1e1e1e;
+            --dark-accent: #2d2d2d;
+            --dark-text: #e0e0e0;
+            --dark-border: #333;
+            --primary-color: #6c5ce7;
+            --primary-hover: #5649c0;
+            --success-color: #00b894;
+            --info-color: #0984e3;
+            --warning-color: #fdcb6e;
+            --danger-color: #d63031;
+        }
+
+        [data-theme="dark"] {
+            --bs-body-bg: var(--dark-bg);
+            --bs-body-color: var(--dark-text);
+            --bs-card-bg: var(--dark-card);
+            --bs-border-color: var(--dark-border);
+        }
+
+        [data-theme="light"] {
+            --bs-body-bg: #f8f9fa;
+            --bs-body-color: #212529;
+            --bs-card-bg: #ffffff;
+            --bs-border-color: #dee2e6;
+        }
+
+        body {
+            background-color: var(--bs-body-bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--bs-body-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 900px;
+            margin-top: 50px;
+        }
+
+        h1 {
+            color: var(--bs-body-color);
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            padding: 0 20px;
+        }
+
+        .title-container {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .title-container h1 {
+            background: linear-gradient(90deg, var(--primary-color), var(--info-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientAnimation 8s ease infinite;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            background-color: var(--dark-accent);
+            border-color: var(--dark-border);
+            color: var(--dark-text);
+        }
+
+        .form-control:focus {
+            background-color: var(--dark-accent);
+            color: var(--dark-text);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(108, 92, 231, 0.25);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-success:hover {
+            background-color: #00a384;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 184, 148, 0.4);
+        }
+
+        .btn-info {
+            background-color: var(--info-color);
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-info:hover {
+            background-color: #0876c9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(9, 132, 227, 0.4);
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: #333;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-warning:hover {
+            background-color: #f0b94d;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(253, 203, 110, 0.4);
+            color: #333;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-danger:hover {
+            background-color: #c42e2e;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(214, 48, 49, 0.4);
+        }
+
+        #results {
+            margin-top: 30px;
+            padding: 0;
+            background-color: var(--bs-card-bg);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        #results:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        pre {
+            background-color: var(--dark-accent);
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid var(--dark-border);
+            font-size: 13px;
+            max-height: 300px;
+            overflow-y: auto;
+            color: var(--dark-text);
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            color: var(--dark-text);
+        }
+
+        .accordion-button {
+            background-color: var(--bs-card-bg);
+            color: var(--bs-body-color);
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(108, 92, 231, 0.1);
+            color: var(--bs-body-color);
+        }
+
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: var(--primary-color);
+        }
+
+        .accordion-collapse {
+            background-color: var(--bs-card-bg);
+        }
+
+        /* Add this to your existing style section - 02-March-2025 */
+        .pipeline-stages {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 30px 0;
+            padding: 0 20px;
+        }
+
+        .pipeline-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            flex: 1;
+        }
+
+        .stage-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--dark-accent);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 2px solid var(--dark-border);
+            font-size: 20px;
+            color: var(--bs-body-color);
+            z-index: 2;
+        }
+
+        .stage-icon:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 20px rgba(108, 92, 231, 0.5);
+        }
+
+        .stage-icon.completed {
+            border-color: var(--success-color);
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .stage-icon.completed.bg-danger {
+            border-color: var(--danger-color);
+            background-color: var(--danger-color);
+        }
+
+        .stage-name {
+            font-size: 12px;
+            font-weight: 500;
+            text-align: center;
+            max-width: 80px;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .pipeline-stage:hover .stage-name {
+            transform: scale(1.1);
+            color: var(--primary-color);
+        }
+
+        .stage-connector {
+            position: absolute;
+            top: 25px;
+            right: -50%;
+            width: 100%;
+            height: 4px;
+            background-color: var(--dark-border);
+            z-index: 1;
+            transition: background-color 0.5s ease;
+        }
+
+        .stage-connector.completed {
+            background-color: var(--success-color);
+        }
+
+        .history-item {
+            transition: all 0.3s ease;
+            background-color: var(--bs-card-bg);
+            border-color: var(--dark-border);
+        }
+
+        .history-item:hover {
+            box-shadow: 0 0 15px rgba(108, 92, 231, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .history-container {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        #results {
+            margin-top: 30px;
+            padding: 0;
+            background-color: var(--bs-card-bg);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        #results .card-body {
+            padding: 1.5rem;
+        }
+
+        .stage-icon.processing {
+            border-color: var(--info-color);
+            background-color: var(--info-color);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage-icon.processing:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                rgba(255,255,255,0) 0%,
+                rgba(255,255,255,0.3) 50%,
+                rgba(255,255,255,0) 100%);
+            animation: loading-sweep 1.5s infinite;
+        }
+
+        .pipeline-container {
+            background-color: var(--bs-card-bg);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .pipeline-container:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes loading-sweep {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .card {
+            border-radius: 10px;
+            background-color: var(--bs-card-bg);
+            border-color: var(--dark-border);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            border-bottom-color: var(--dark-border);
+        }
+
+        .table {
+            color: var(--bs-body-color);
+        }
+
+        .table-bordered {
+            border-color: var(--dark-border);
+        }
+
+        .alert {
+            border-radius: 8px;
+        }
+
+        .progress {
+            background-color: var(--dark-accent);
+        }
+
+        /* Theme Switcher */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 34px;
+            position: relative;
+            width: 60px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: var(--dark-card);
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: white;
+            bottom: 4px;
+            content: "";
+            height: 26px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 26px;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .slider-icons {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 10px;
+            align-items: center;
+            height: 100%;
+            color: var(--dark-text);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="checkbox">
+                <div class="slider-icons">
+                    <i class="bi bi-sun-fill"></i>
+                    <i class="bi bi-moon-fill"></i>
+                </div>
+                <input type="checkbox" id="checkbox" checked />
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="title-container">
+            <h1>AI Agent To Increase Coverage For Git Repo</h1>
+        </div>
+
+        <!-- New Pipeline Container -->
+        <div class="pipeline-container">
+            <h5 class="mb-3">AI Agentic Pipeline Progress Status</h5>
+            <div id="pipeline-stages" class="pipeline-stages"></div>
+        </div>
+
+        <div class="card shadow">
+            <div class="card-body">
+                <form id="clone-form" class="mb-4">
+                    <div class="form-group">
+                        <label for="repo_url" class="form-label">GitLab Repository URL:</label>
+                        <input type="text" id="repo_url" name="repo_url" class="form-control" placeholder="Enter GitLab repo URL" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Clone Repository</button>
+                </form>
+                <button id="run-coverage" class="btn btn-info w-100 mb-3">Run Coverage</button>
+                <button id="run-workflow" class="btn btn-success w-100 mb-3">Run Workflow</button>
+                <button id="create-mr" class="btn btn-warning w-100 mb-3">Create Merge Request</button>
+                <button id="review-mr" class="btn btn-danger w-100">Review Merge Request</button>
+            </div>
+        </div>
+        <div id="results" class="card shadow">
+            <div class="card-body">
+                <h5 class="card-title">Results</h5>
+                <div id="results-content" class="card-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    <!-- Custom JS -->
+    <script>
+        // Theme switcher
+        const toggleSwitch = document.querySelector('#checkbox');
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        toggleSwitch.checked = currentTheme === 'dark';
+
+        function switchTheme(e) {
+            if (e.target.checked) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        toggleSwitch.addEventListener('change', switchTheme, false);
+
+        // The updatePipelineWithProcessing function stays the same
+        function updatePipelineWithProcessing(message) {
+            // Determine which stage is being processed based on the message
+            let currentStage = "";
+            if (message.includes("Cloning")) currentStage = "clone";
+            else if (message.includes("coverage")) currentStage = "coverage";
+            else if (message.includes("workflow")) currentStage = "workflow";
+            else if (message.includes("merge request")) {
+                if (message.includes("Creating")) currentStage = "create_mr";
+                else if (message.includes("Reviewing")) currentStage = "review_mr";
+            }
+
+            // Highlight the stage that's being processed
+            if (currentStage) {
+                const stageElements = document.querySelectorAll(".pipeline-stage");
+                stageElements.forEach(stage => {
+                    const stageId = stage.getAttribute("data-stage");
+                    if (stageId === currentStage) {
+                        const icon = stage.querySelector(".stage-icon");
+                        if (icon) {
+                            // Remove any existing classes and add processing style
+                            icon.className = "stage-icon processing";
+                        }
+                    }
+                });
+            }
+        }
+
+        // Initialize pipeline on page load
+        window.onload = function() {
+            // Define our pipeline stages
+            const stages = [
+                { id: "clone", name: "Clone Repository", icon: "git" },
+                { id: "coverage", name: "Coverage Analysis", icon: "percent" },
+                { id: "workflow", name: "Generate Tests", icon: "code-square" },
+                { id: "create_mr", name: "Create MR", icon: "sign-merge-right-fill" },
+                { id: "review_mr", name: "Review MR", icon: "check-square" }
+            ];
+
+            const pipelineStages = document.getElementById("pipeline-stages");
+            if (pipelineStages) {
+                let html = `<div class="d-flex justify-content-between pipeline-progress">`;
+
+                stages.forEach((stage, index) => {
+                    html += `
+                        <div class="pipeline-stage text-center" data-stage="${stage.id}">
+                            <div class="stage-icon" onclick="showStageResult('${stage.id}')">
+                                <i class="bi bi-${stage.icon}"></i>
+                            </div>
+                            <div class="stage-name mt-2">${stage.name}</div>
+                            ${index < stages.length - 1 ?
+                                `<div class="stage-connector"></div>` : ''}
+                        </div>
+                    `;
+                });
+
+                html += `</div>`;
+                pipelineStages.innerHTML = html;
+            }
+
+            // Initialize the history array
+            window.resultHistory = [];
+        };
+
+        // Updated showLoading function to better track current stage
+        function showLoading(message = "Processing...") {
+            // Get the current results content
+            const resultsContent = document.getElementById("results-content");
+
+            // Store the current stage globally so we can reference it when the operation completes
+            window.currentProcessingStage = "";
+            if (message.includes("Cloning")) window.currentProcessingStage = "clone";
+            else if (message.includes("coverage")) window.currentProcessingStage = "coverage";
+            else if (message.includes("workflow")) window.currentProcessingStage = "workflow";
+            else if (message.includes("merge request")) {
+                if (message.includes("Creating")) window.currentProcessingStage = "create_mr";
+                else if (message.includes("Reviewing")) window.currentProcessingStage = "review_mr";
+            }
+
+            // Just update the current result area with loading state
+            resultsContent.innerHTML = `
+                <div id="current-result" class="current-result-container">
+                    <div class="card">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0">Processing</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="text-center py-3">
+                                <div class="spinner-border text-primary mb-3" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <h5>${message}</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="history-container" class="mt-4">
+                    <h5 class="mb-3">History</h5>
+                    <div id="result-history" class="result-history-container"></div>
+                </div>
+            `;
+
+            // Update the pipeline to show current processing stage
+            updatePipelineWithProcessing(message);
+        }
+
+        // Clone repository event listener
+        document.getElementById("clone-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            showLoading("Cloning repository...");
+            const repo_url = document.getElementById("repo_url").value;
+
+            try {
+                const response = await fetch("/clone", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded",
+                    },
+                    body: `repo_url=${encodeURIComponent(repo_url)}`,
+                });
+
+                const data = await response.json();
+
+                // Ensure stage is set for pipeline tracking
+                data.stage = "clone";
+
+                displayResults(data);
+            } catch (error) {
+                console.error("Error cloning repository:", error);
+                displayResults({
+                    status: "error",
+                    message: `Error cloning repository: ${error.message}`,
+                    stage: "clone"
+                });
+            }
+        });
+
+        // Run coverage event listener
+        document.getElementById("run-coverage").addEventListener("click", async () => {
+            showLoading("Running coverage analysis...");
+
+            try {
+                const response = await fetch("/coverage", {
+                    method: "POST",
+                });
+
+                const data = await response.json();
+
+                // Ensure stage is set for pipeline tracking
+                data.stage = "coverage";
+
+                displayResults(data);
+            } catch (error) {
+                console.error("Error running coverage analysis:", error);
+                displayResults({
+                    status: "error",
+                    message: `Error running coverage analysis: ${error.message}`,
+                    stage: "coverage"
+                });
+            }
+        });
+
+        // Run workflow event listener
+        document.getElementById("run-workflow").addEventListener("click", async () => {
+            showLoading("Running AI-assisted test generation workflow...");
+
+            try {
+                const response = await fetch("/workflow", {
+                    method: "POST",
+                    timeout: 300000  // 5 minutes
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                // Ensure stage is set for pipeline tracking
+                data.stage = "workflow";
+
+                displayResults(data);
+            } catch (error) {
+                console.error("Error fetching workflow results:", error);
+                displayResults({
+                    status: "error",
+                    message: `Error running workflow: ${error.message}`,
+                    stage: "workflow"
+                });
+            }
+        });
+
+        // Create merge request event listener
+        document.getElementById("create-mr").addEventListener("click", async () => {
+            showLoading("Creating merge request...");
+            const repo_url = document.getElementById("repo_url").value;
+
+            try {
+                const response = await fetch("/create_mr", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded",
+                    },
+                    body: `repo_url=${encodeURIComponent(repo_url)}`,
+                });
+
+                const data = await response.json();
+
+                // Ensure stage is set for pipeline tracking
+                data.stage = "create_mr";
+
+                displayResults(data);
+            } catch (error) {
+                console.error("Error creating merge request:", error);
+                displayResults({
+                    status: "error",
+                    message: `Error creating merge request: ${error.message}`,
+                    stage: "create_mr"
+                });
+            }
+        });
+
+        // Review merge request event listener
+        document.getElementById("review-mr").addEventListener("click", async () => {
+            showLoading("Reviewing merge request...");
+            const repo_url = document.getElementById("repo_url").value;
+            const mr_id = prompt("Enter Merge Request ID:");
+
+            if (!mr_id) {
+                alert("Merge Request ID is required.");
+                // Reset pipeline visualization if the user cancels
+                updatePipelineStatus();
+                return;
+            }
+
+            try {
+                const response = await fetch("/review_mr", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded",
+                    },
+                    body: `repo_url=${encodeURIComponent(repo_url)}&mr_id=${encodeURIComponent(mr_id)}`,
+                });
+
+                const data = await response.json();
+
+                // Ensure stage is set for pipeline tracking
+                data.stage = "review_mr";
+
+                displayResults(data);
+            } catch (error) {
+                console.error("Error reviewing merge request:", error);
+                displayResults({
+                    status: "error",
+                    message: `Error reviewing merge request: ${error.message}`,
+                    stage: "review_mr"
+                });
+            }
+        });
+
+        // Updated displayResults function to ensure stage is properly tracked
+        function displayResults(data) {
+            console.log("Display Results called with data:", data);
+            const resultsContent = document.getElementById("results-content");
+
+            // Initialize if needed
+            if (!window.resultHistory) {
+                window.resultHistory = [];
+            }
+
+            // Set the stage property if not already set
+            if (!data.stage && window.currentProcessingStage) {
+                data.stage = window.currentProcessingStage;
+            } else if (!data.stage) {
+                // Fallback detection if stage isn't explicitly set
+                if (data.repo_path) data.stage = "clone";
+                else if (data.missing_code) data.stage = "coverage";
+                else if (data.results && data.initial_coverage) data.stage = "workflow";
+                else if (data.mr_url) data.stage = "create_mr";
+                else if (data.mr_review) data.stage = "review_mr";
+            }
+
+            // Add to history
+            window.resultHistory.push(data);
+
+            // Update pipeline visualization
+            updatePipelineStatus();
+
+            // Prepare the results container
+            resultsContent.innerHTML = `
+                <div id="current-result" class="current-result-container"></div>
+                <div id="history-container" class="mt-4">
+                    <h5 class="mb-3">History</h5>
+                    <div id="result-history" class="result-history-container"></div>
+                </div>
+            `;
+
+            // Show current result
+            const currentResultContainer = document.getElementById("current-result");
+            if (currentResultContainer) {
+                currentResultContainer.innerHTML = generateResultHTML(data);
+            }
+
+            // Update history
+            updateHistorySection();
+        };
+
+        // Updated pipeline status function to properly track and visualize completed stages
+        function updatePipelineStatus() {
+            const pipelineStages = document.getElementById("pipeline-stages");
+            if (!pipelineStages) return;
+
+            // Define our pipeline stages
+            const stages = [
+                { id: "clone", name: "Clone Repository", icon: "git" },
+                { id: "coverage", name: "Coverage Analysis", icon: "percent" },
+                { id: "workflow", name: "Generate Tests", icon: "code-square" },
+                { id: "create_mr", name: "Create MR", icon: "sign-merge-right-fill" },
+                { id: "review_mr", name: "Review MR", icon: "check-square" }
+            ];
+
+            let html = `<div class="d-flex justify-content-between pipeline-progress">`;
+
+            // Determine completed stages based on history
+            const completedStages = new Set();
+            const stageStatus = {};
+
+            // Process history to determine stage statuses
+            if (window.resultHistory && window.resultHistory.length > 0) {
+                // Group results by stage to get the latest for each
+                const stageResults = {};
+
+                window.resultHistory.forEach(result => {
+                    if (result.stage) {
+                        stageResults[result.stage] = result;
+                    }
+                });
+
+                // Mark stages as completed based on their latest results
+                for (const [stage, result] of Object.entries(stageResults)) {
+                    completedStages.add(stage);
+                    stageStatus[stage] = result.status || 'success';
+                }
+            }
+
+            // Create the pipeline visualization
+            stages.forEach((stage, index) => {
+                const isCompleted = completedStages.has(stage.id);
+                const isCurrentlyProcessing = window.currentProcessingStage === stage.id && !isCompleted;
+                const status = stageStatus[stage.id] || '';
+                const statusClass = status === 'success' ? 'success' :
+                                   (status === 'failed' || status === 'error' ? 'danger' : 'secondary');
+
+                let stageClass = '';
+                if (isCompleted) {
+                    stageClass = `completed bg-${statusClass}`;
+                } else if (isCurrentlyProcessing) {
+                    stageClass = 'processing';
+                }
+
+                html += `
+                    <div class="pipeline-stage text-center" data-stage="${stage.id}">
+                        <div class="stage-icon ${stageClass}"
+                             onclick="showStageResult('${stage.id}')">
+                            <i class="bi bi-${stage.icon}"></i>
+                        </div>
+                        <div class="stage-name mt-2">${stage.name}</div>
+                        ${index < stages.length - 1 ?
+                            `<div class="stage-connector ${isCompleted ? 'completed' : ''}"></div>` : ''}
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            pipelineStages.innerHTML = html;
+        }
+
+        function updateHistorySection() {
+            const historyContainer = document.getElementById("result-history");
+            if (!historyContainer) return;
+
+            let html = '';
+            window.resultHistory.forEach((result, index) => {
+                // Determine stage name
+                let stageName = "Unknown Stage";
+                if (result.repo_path) stageName = "Repository Clone";
+                else if (result.missing_code) stageName = "Coverage Analysis";
+                else if (result.results && result.initial_coverage) stageName = "Test Generation";
+                else if (result.mr_url) stageName = "Merge Request Created";
+                else if (result.mr_review) stageName = "Merge Request Review";
+
+                const timestamp = new Date().toLocaleTimeString();
+                const status = result.status || 'info';
+                const statusClass = status === 'success' ? 'success' :
+                                   (status === 'failed' || status === 'error' ? 'danger' : 'info');
+
+                html += `
+                    <div class="history-item card mb-2">
+                        <div class="card-header bg-light d-flex justify-content-between py-2">
+                            <span>
+                                <i class="bi bi-clock me-1"></i> ${timestamp}
+                                <span class="badge bg-${statusClass} ms-2">${stageName}</span>
+                            </span>
+                            <button class="btn btn-sm btn-outline-primary"
+                                    onclick="showHistoryItem(${index})">
+                                View
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            historyContainer.innerHTML = html;
+        }
+
+        function showHistoryItem(index) {
+            if (window.resultHistory && window.resultHistory[index]) {
+                const currentResultContainer = document.getElementById("current-result");
+                currentResultContainer.innerHTML = generateResultHTML(window.resultHistory[index]);
+            }
+        }
+
+        function showStageResult(stageId) {
+            // Find the latest result for this stage
+            if (!window.resultHistory) return;
+
+            let result = null;
+            for (let i = window.resultHistory.length - 1; i >= 0; i--) {
+                const current = window.resultHistory[i];
+                if (
+                    (stageId === "clone" && current.repo_path) ||
+                    (stageId === "coverage" && current.missing_code) ||
+                    (stageId === "workflow" && current.results && current.initial_coverage) ||
+                    (stageId === "create_mr" && current.mr_url) ||
+                    (stageId === "review_mr" && current.mr_review)
+                ) {
+                    result = current;
+                    break;
+                }
+            }
+
+            if (result) {
+                const currentResultContainer = document.getElementById("current-result");
+                currentResultContainer.innerHTML = generateResultHTML(result);
+            }
+        }
+
+        function generateResultHTML(data) {
+            // This reuses your existing code to format different result types
+
+            // Handle workflow results with coverage metrics
+            if (data.results && data.initial_coverage && data.final_coverage) {
+                // Display coverage summary
+                let html = `
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Coverage Summary</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="alert alert-info">${data.message}</div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-header bg-secondary text-white">Initial Coverage</div>
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between mb-2">
+                                                <span>Files with full coverage:</span>
+                                                <span>${data.initial_coverage.files_with_full_coverage} / ${data.initial_coverage.total_files}
+                                                    (${data.initial_coverage.percent_files_with_full_coverage}%)</span>
+                                            </div>
+                                            <div class="progress mb-3">
+                                                <div class="progress-bar bg-success" role="progressbar"
+                                                    style="width: ${data.initial_coverage.percent_files_with_full_coverage}%"
+                                                    aria-valuenow="${data.initial_coverage.percent_files_with_full_coverage}"
+                                                    aria-valuemin="0" aria-valuemax="100">
+                                                </div>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span>Total missing lines:</span>
+                                                <span>${data.initial_coverage.total_missing_lines}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-header bg-success text-white">Final Coverage</div>
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between mb-2">
+                                                <span>Files with full coverage:</span>
+                                                <span>${data.final_coverage.files_with_full_coverage} / ${data.final_coverage.total_files}
+                                                    (${data.final_coverage.percent_files_with_full_coverage}%)</span>
+                                            </div>
+                                            <div class="progress mb-3">
+                                                <div class="progress-bar bg-success" role="progressbar"
+                                                    style="width: ${data.final_coverage.percent_files_with_full_coverage}%"
+                                                    aria-valuenow="${data.final_coverage.percent_files_with_full_coverage}"
+                                                    aria-valuemin="0" aria-valuemax="100">
+                                                </div>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span>Total missing lines:</span>
+                                                <span>${data.final_coverage.total_missing_lines}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Improvement metrics -->
+                            <div class="card mt-3">
+                                <div class="card-header bg-info text-white">Improvement</div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-4 text-center">
+                                            <h4>${data.improvement.files_improved}</h4>
+                                            <p>Files Improved</p>
+                                        </div>
+                                        <div class="col-md-4 text-center">
+                                            <h4>${data.improvement.lines_covered}</h4>
+                                            <p>Lines Newly Covered</p>
+                                        </div>
+                                        <div class="col-md-4 text-center">
+                                            <h4>${data.improvement.percent_improvement}%</h4>
+                                            <p>Overall Improvement</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+
+                // File-level results with iterations
+                html += `
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Detailed Results</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="accordion" id="resultsAccordion">`;
+
+                // Add each file as an accordion item
+                data.results.forEach((result, index) => {
+                    const statusClass = result.status === 'success' ? 'success' : 'danger';
+                    const statusIcon = result.status === 'success' ? 'check-circle' : 'x-circle';
+                    const improvementText = result.status === 'success' ?
+                        `Improved coverage by ${result.initial_missing - result.final_missing} lines` :
+                        'No improvement';
+
+                    html += `
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="heading${index}">
+                                <button class="accordion-button ${result.status !== 'success' ? 'collapsed' : ''}" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#collapse${index}"
+                                        aria-expanded="${result.status === 'success'}" aria-controls="collapse${index}">
+                                    <i class="bi bi-${statusIcon} text-${statusClass} me-2"></i>
+                                    <span class="me-3">${result.file.split('/').pop()}</span>
+                                    <span class="badge bg-${statusClass} me-2">${result.status}</span>
+                                    <small class="text-muted ms-auto">${improvementText}</small>
+                                </button>
+                            </h2>
+                            <div id="collapse${index}" class="accordion-collapse collapse ${result.status === 'success' ? 'show' : ''}"
+                                 aria-labelledby="heading${index}" data-bs-parent="#resultsAccordion">
+                                <div class="accordion-body">
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span>File Path: <code>${result.file}</code></span>
+                                        <span>Message: ${result.message}</span>
+                                    </div>`;
+
+                    // Show iterations if available
+                    if (result.iterations && result.iterations.length > 0) {
+                        html += `
+                            <h6>Test Iterations</h6>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Attempt</th>
+                                            <th>Status</th>
+                                            <th>Missing Lines</th>
+                                            <th>Coverage Change</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>`;
+
+                        // Show each iteration with coverage change
+                        let previousMissing = result.initial_missing;
+                        result.iterations.forEach((iteration) => {
+                            const iterationStatus = iteration.passed ? 'Success' : 'Failed';
+                            const statusClass = iteration.passed ? 'success' : 'danger';
+                            const currentMissing = iteration.coverage.missing_lines;
+                            const coverageChange = previousMissing - currentMissing;
+                            const changeClass = coverageChange > 0 ? 'success' : (coverageChange < 0 ? 'danger' : 'secondary');
+
+                            html += `
+                                <tr>
+                                    <td>${iteration.attempt}</td>
+                                    <td><span class="badge bg-${statusClass}">${iterationStatus}</span></td>
+                                    <td>${currentMissing}</td>
+                                    <td>
+                                        <span class="badge bg-${changeClass}">
+                                            ${coverageChange > 0 ? '+' : ''}${coverageChange}
+                                        </span>
+                                    </td>
+                                </tr>`;
+
+                            // Update for next iteration
+                            previousMissing = currentMissing;
+                        });
+
+                        html += `
+                                    </tbody>
+                                </table>
+                            </div>`;
+
+                        // Show error for the last failed iteration if applicable
+                        const lastIteration = result.iterations[result.iterations.length - 1];
+                        if (!lastIteration.passed && lastIteration.error) {
+                            html += `
+                                <div class="mt-3">
+                                    <h6>Last Error</h6>
+                                    <pre class="p-2 bg-light border rounded"><code>${lastIteration.error}</code></pre>
+                                </div>`;
+                        }
+                    }
+
+                    html += `
+                                </div>
+                            </div>
+                        </div>`;
+                });
+
+                html += `
+                            </div>
+                        </div>
+                    </div>`;
+
+                return html;
+            }
+
+            // Handle simple coverage data
+            if (data.missing_code && Object.keys(data.missing_code).length > 0) {
+                let html = `
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Coverage Report</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>File</th>
+                                            <th>Missing Lines</th>
+                                            <th>Missing Code</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>`;
+
+                for (const [file, info] of Object.entries(data.missing_code)) {
+                    const missingLinesCount = info ? info.split("\n").length : 0;
+                    html += `
+                        <tr>
+                            <td>${file}</td>
+                            <td><span class="badge bg-danger">${missingLinesCount}</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary mb-2" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#code-${btoa(file)}"
+                                        aria-expanded="false">
+                                    Show/Hide Code
+                                </button>
+                                <div class="collapse" id="code-${btoa(file)}">
+                                    <pre class="p-2 bg-light border rounded"><code>${info}</code></pre>
+                                </div>
+                            </td>
+                        </tr>`;
+                }
+
+                html += `
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>`;
+
+                return html;
+            } else if (data.status) {
+                // MR creation or clone results
+                let html = `<div class="card">
+                    <div class="card-header bg-${data.status === 'success' ? 'success' : 'danger'} text-white">
+                        <h5 class="mb-0">${data.repo_path ? 'Repository Clone' : (data.mr_url ? 'Merge Request Created' : 'Operation Result')}</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-${data.status === 'success' ? 'success' : 'danger'}">${data.message}</div>`;
+
+                // Show repo path if available
+                if (data.repo_path) {
+                    html += `<div class="mt-3">
+                        <strong>Repository Path:</strong> <code>${data.repo_path}</code>
+                    </div>`;
+                }
+
+                // Show MR URL if available
+                if (data.mr_url) {
+                    html += `<div class="mt-3">
+                        <strong>Merge Request URL:</strong> <a href="${data.mr_url}" target="_blank">${data.mr_url}</a>
+                    </div>`;
+                }
+
+                html += `</div></div>`;
+                return html;
+            } else {
+                return `<div class="alert alert-info">No detailed data available.</div>`;
+            }
+        }
+    </script>
+</body>
+</html>
